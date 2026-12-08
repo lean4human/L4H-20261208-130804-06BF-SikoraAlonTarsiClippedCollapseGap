@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The input graph $G$ is finite, simple and nonempty, and may be disconnected.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [Nonempty V] (G : SikoraGraph V) (χ : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(G)$ be the least nonnegative integer $k$ such that $\\operatorname{AT}(G\\vee K_k)=\\chi+k$",
+      "id": "join-threshold",
+      "lean_fragment": "IsLeast {k | IsLeast {d | sikoraHasBound (sikoraJoinPolynomial G k) d} (χ + k)} f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "partition of its vertex set into exactly $\\chi(G)$ nonempty independent sets",
+      "id": "optimal-partitions",
+      "lean_fragment": "∃ c : G.graph.Coloring (Fin χ), Function.Surjective c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\max\\{1,e(V_i,V_j)-|V_i|-|V_j|+2\\}",
+      "id": "clipped-multiplicity",
+      "lean_fragment": "max 1 (cross + 2 - (sikoraClassSize c i + sikoraClassSize c j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$",
+      "id": "absolute-gap",
+      "lean_fragment": "|(f : ℤ) - (sikoraCollapseCorrection G χ : ℤ)| ≤ (bound χ : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4fae5a81be2497961437caa5b793aac5a9e9860e",
+  "reading": {
+    "en": {
+      "contribution": "Question 9.2 asks whether the difference between the join threshold and the maximum clipped-collapse correction has absolute value bounded in terms of the chromatic number alone.",
+      "credit": "Witold Sikora posed Question 9.2 in arXiv:2611.37757v1, §9, pp. 20–21. Version 2 repeats it on p. 24. Sikora's Theorem 1.4 gives the exact bipartite threshold. TrureTuring supplies the later formal counterexamples at chromatic number two.",
+      "motivation": "Optimal color partitions may contribute with different signs to the coefficients of the join polynomial. Clipping the multiplicities supplies one collapse multigraph per partition.",
+      "statement": "Let $\\chi=\\chi(G)$ and let $f(G)$ be the least nonnegative integer $k$ such that $\\operatorname{AT}(G\\vee K_k)=\\chi+k$, where $G$ is joined with the $k$-vertex clique. For each proper colour partition $\\pi=(V_1,\\ldots,V_\\chi)$, let $M_\\pi$ have one vertex per class, with $\\max\\{1,e(V_i,V_j)-|V_i|-|V_j|+2\\}$ parallel edges between the vertices corresponding to $V_i$ and $V_j$ for each $i<j$. $e(V_i,V_j)$ counts the edges of $G$ between those classes. Does there exist a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that for every such graph $G$,\n\n$$\\left|f(G)-\\max_{\\pi}\\bigl(\\operatorname{AT}(M_\\pi)-\\chi\\bigr)\\right|\\le B(\\chi).$$",
+      "title": "Witold Sikora’s Question 9.2 on the clipped Alon–Tarsi collapse error"
+    },
+    "zh": {
+      "contribution": "问题 9.2 询问联接阈值与所有截断缩并修正量的最大值之差，其绝对值能否只用色数控制。",
+      "credit": "Witold Sikora 在 arXiv:2611.37757v1 第 9 节第 20–21 页提出问题 9.2，v2 第 24 页保留原题。Sikora 的定理 1.4 给出二分图的精确阈值。TrureTuring 随后形式化了色数为二的反例族。",
+      "motivation": "不同的最优着色划分对联接图多项式系数的贡献可能相互抵消。原题对每个划分构造一个将边重数截断至至少为一的缩并多重图。",
+      "statement": "令 $\\chi=\\chi(G)$，并令 $f(G)$ 为使 $\\operatorname{AT}(G\\vee K_k)=\\chi+k$ 成立的最小非负整数 $k$，其中 $G$ 与含 $k$ 个顶点的完全图作联接。对每个使用最少色数的合法着色划分 $\\pi=(V_1,\\ldots,V_\\chi)$，定义多重图 $M_\\pi$，其顶点对应各色类。对每个 $i<j$，与 $V_i$、$V_j$ 对应的顶点之间有 $\\max\\{1,e(V_i,V_j)-|V_i|-|V_j|+2\\}$ 条平行边。$e(V_i,V_j)$ 是 $G$ 中连接这两个色类的边数。是否存在函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使每个这样的图 $G$ 都满足\n\n$$\\left|f(G)-\\max_{\\pi}\\bigl(\\operatorname{AT}(M_\\pi)-\\chi\\bigr)\\right|\\le B(\\chi).$$",
+      "title": "Witold Sikora 关于截断缩并的 Alon–Tarsi 误差问题 9.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130804-06BF-SikoraAlonTarsiClippedCollapseGap",
+  "review_scope": {
+    "boundary_cases": "The original graph is nonempty, k includes zero and cross multiplicities may be clipped to one. The unique-partition case gives equality by Theorem 1.3.",
+    "correspondence": {
+      "conclusion": "There exists a bound function on natural chromatic numbers for the absolute gap, uniformly in graph order and optimal partitions.",
+      "correspondence": "The join polynomial counts original, cross and clique edges once. The collapse polynomial ranges over unordered pairs of classes with clipped multiplicities. The quantifiers, two least values, correction maximum and absolute value match the question.",
+      "definitions": "The Alon–Tarsi number is the least d admitting a nonzero integer coefficient with all exponents < d. The inner IsLeast gives the Alon–Tarsi number of the join, and the outer IsLeast gives the least successful k. The finite nonempty set of correction values comes from all optimal partitions. Each clipped multigraph has complete underlying graph, so AT is at least χ and natural subtraction is exact.",
+      "hypotheses": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed. Every partition into exactly χ nonempty independent classes is represented by one or more surjective proper colorings with labels Fin χ.",
+      "reviewer": "site-review-6xcTfDmCgRwE6_mABjRhk4mvfZFHzihPfZ-fSSxRY2A",
+      "scope": "Question 9.2 in full. The author motivates it with graphs admitting multiple optimal partitions. Theorem 1.3 gives zero error for uniquely colorable graphs. Questions 9.1 and 9.3–9.5 have separate mathematical conclusions.",
+      "source_statement": "arXiv:2611.37757v1, §9, Question 9.2, pp. 20–21, with Eq. (1.1) on p. 2. https://arxiv.org/html/2611.37757v1#S9.Thmtheorem2"
+    },
+    "dependencies": "Section 1 supplies the graph polynomial, threshold, unclipped multiplicity and exact unique-coloring case. Question 9.2 supplies clipping and the gap. The formal target uses Mathlib.",
+    "domains": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed.",
+    "nonvacuity": "There is an optimal coloring for each finite graph, and the finite set of correction values is nonempty. Theorem 1.1 ensures f exists. Clipped collapse edge factors are nonzero over the integers.",
+    "preparer": "site-publication-4fae5a81be2497961437caa5b793aac5a9e9860e",
+    "reviewer": "site-review-6xcTfDmCgRwE6_mABjRhk4mvfZFHzihPfZ-fSSxRY2A",
+    "source_sha256": "5772ae70d9180167cdb75d5be6d5bedc7880e898c7783ce77a464520ab4b948c",
+    "target_digest": "dc15cebcc97b12852aa5eb66d25ba53bd3fdfef0562efa9d3243ad6941d1ebff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Witold Sikora"
+    ],
+    "locator": "arXiv:2611.37757v1, §9, Question 9.2, pp. 20–21, using equation (1.1) on p. 2 with multiplicities clipped below at 1.",
+    "path": "README.md",
+    "prior_credit": "Witold Sikora posed Question 9.2 and determined the bipartite join threshold in Theorem 1.4. TrureTuring formalized the unbounded chromatic-number-two counterexample family in SikoraAlonTarsiGapRefutation.result at commit 6a8f937d37846efcc7c664305f7b5038f5239c57. The result uses the coefficient-degree obstruction on a balanced complete bipartite core with isolated vertices added to the original graph.",
+    "revision": "4fae5a81be2497961437caa5b793aac5a9e9860e",
+    "sha256": "5772ae70d9180167cdb75d5be6d5bedc7880e898c7783ce77a464520ab4b948c"
+  },
+  "source_digest": "5772ae70d9180167cdb75d5be6d5bedc7880e898c7783ce77a464520ab4b948c",
+  "sources": {
+    "README.md": {
+      "sha256": "5772ae70d9180167cdb75d5be6d5bedc7880e898c7783ce77a464520ab4b948c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.CommRing\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\n\nopen Finset MvPolynomial\nopen scoped BigOperators\n\n/-- Each edge of a finite simple graph is stored in one of its two orientations. -/\nstructure SikoraGraph (V : Type) where\n  edges : Finset (V × V)\n  asymmetric : ∀ u v, (u, v) ∈ edges → (v, u) ∉ edges\n\ndef SikoraGraph.graph {V : Type} (G : SikoraGraph V) : SimpleGraph V :=\n  SimpleGraph.fromRel fun u v => (u, v) ∈ G.edges\n\nnoncomputable def sikoraEdgeFactor {V : Type} (u v : V) : MvPolynomial V ℤ :=\n  X u - X v\n\nnoncomputable def sikoraCliquePolynomial {V : Type} {k : ℕ} (j : Fin k → V) :\n    MvPolynomial V ℤ :=\n  ∏ e ∈ (univ : Finset (Fin k × Fin k)).filter (fun e => e.1 < e.2),\n    sikoraEdgeFactor (j e.1) (j e.2)\n\n/-- Graph polynomial of the join with a clique of size `k`. -/\nnoncomputable def sikoraJoinPolynomial {V : Type} [Fintype V] (G : SikoraGraph V) (k : ℕ) :\n    MvPolynomial (V ⊕ Fin k) ℤ :=\n  (∏ e ∈ G.edges, sikoraEdgeFactor (Sum.inl e.1) (Sum.inl e.2)) *\n    (∏ v : V, ∏ j : Fin k, sikoraEdgeFactor (Sum.inl v) (Sum.inr j)) *\n    sikoraCliquePolynomial Sum.inr\n\ndef sikoraHasBound {V : Type} (p : MvPolynomial V ℤ) (d : ℕ) : Prop :=\n  ∃ a : V →₀ ℕ, (∀ v, a v < d) ∧ p.coeff a ≠ 0\n\nnoncomputable def sikoraAlonTarsi {V : Type} (p : MvPolynomial V ℤ) : ℕ :=\n  sInf {d | sikoraHasBound p d}\n\nnoncomputable def sikoraClassSize {V : Type} [Fintype V] {G : SikoraGraph V} {χ : ℕ}\n    (c : G.graph.Coloring (Fin χ)) (i : Fin χ) : ℕ :=\n  (univ.filter fun v => c v = i).card\n\nnoncomputable def sikoraMultiplicity {V : Type} [Fintype V] {χ : ℕ} (G : SikoraGraph V)\n    (c : G.graph.Coloring (Fin χ)) (i j : Fin χ) : ℕ :=\n  let cross := (G.edges.filter fun e =>\n    (c e.1 = i ∧ c e.2 = j) ∨ (c e.1 = j ∧ c e.2 = i)).card\n  max 1 (cross + 2 - (sikoraClassSize c i + sikoraClassSize c j))\n\n/-- Every pair of classes contributes its clipped number of parallel edges. -/\nnoncomputable def sikoraCollapsePolynomial {V : Type} [Fintype V] {χ : ℕ} (G : SikoraGraph V)\n    (c : G.graph.Coloring (Fin χ)) : MvPolynomial (Fin χ) ℤ :=\n  ∏ e ∈ (univ : Finset (Fin χ × Fin χ)).filter (fun e => e.1 < e.2),\n    sikoraEdgeFactor e.1 e.2 ^ sikoraMultiplicity G c e.1 e.2\n\n/-- At the chromatic number, surjective proper colorings label all optimal partitions. -/\nnoncomputable def sikoraCollapseCorrection {V : Type} [Fintype V] (G : SikoraGraph V)\n    (χ : ℕ) : ℕ :=\n  sSup {n | ∃ c : G.graph.Coloring (Fin χ), Function.Surjective c ∧\n    n = sikoraAlonTarsi (sikoraCollapsePolynomial G c) - χ}\n\n/-- Question 9.2 asks for a single bound function of the chromatic number. -/\ndef wishpool_target_prop : Prop :=\n  ∃ bound : ℕ → ℕ, ∀ (V : Type) [Fintype V] [Nonempty V] (G : SikoraGraph V) (χ : ℕ),\n    G.graph.chromaticNumber = ↑χ →\n    ∃ f : ℕ, IsLeast {k | IsLeast {d | sikoraHasBound (sikoraJoinPolynomial G k) d} (χ + k)} f ∧\n      |(f : ℤ) - (sikoraCollapseCorrection G χ : ℤ)| ≤ (bound χ : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "dc15cebcc97b12852aa5eb66d25ba53bd3fdfef0562efa9d3243ad6941d1ebff"
+  },
+  "target_id": "proposition"
+}

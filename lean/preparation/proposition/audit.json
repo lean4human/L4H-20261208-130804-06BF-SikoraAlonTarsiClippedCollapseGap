@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph may have one vertex or isolated vertices.",
+      "clause": "graph-domain",
+      "conclusion": "Loops and reversed duplicates are excluded by asymmetry. Changing an edge orientation multiplies the polynomial by −1.",
+      "definitions": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed.",
+      "dependencies": "Mathlib for finite types, simple graph coloring, and integer multivariate polynomials.",
+      "hypotheses": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed.",
+      "nonvacuity": "Every finite vertex set can be relabeled by Fin n.",
+      "quantifiers": "Each edge is represented by exactly one ordered pair.",
+      "scope_and_credit": "Sikora's §1 gives the graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0, both products involving clique edges are empty.",
+      "clause": "join-threshold",
+      "conclusion": "The inner IsLeast gives the Alon–Tarsi number of the join, and the outer IsLeast gives the least successful k.",
+      "definitions": "The Alon–Tarsi number is the least d admitting a nonzero integer coefficient with all exponents < d.",
+      "dependencies": "Mathlib for finite types, simple graph coloring, and integer multivariate polynomials.",
+      "hypotheses": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed.",
+      "nonvacuity": "Theorem 1.1 ensures a successful k for every graph in scope.",
+      "quantifiers": "For each G, the join with each k-vertex clique is included.",
+      "scope_and_credit": "Sikora defines f in §1 and proves its finiteness in Theorem 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At χ = 1 there is one class and the collapse has one vertex.",
+      "clause": "optimal-partitions",
+      "conclusion": "Reordering labels only permutes variables and may change an overall sign. The set of correction values is invariant.",
+      "definitions": "Every partition into exactly χ nonempty independent classes is represented by one or more surjective proper colorings with labels Fin χ.",
+      "dependencies": "Mathlib for finite types, simple graph coloring, and integer multivariate polynomials.",
+      "hypotheses": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed.",
+      "nonvacuity": "An optimal coloring exists and must use all χ labels by minimality.",
+      "quantifiers": "All proper colorings on χ labels contribute, across every graph in scope.",
+      "scope_and_credit": "Question 9.2 uses every optimal partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the signed multiplicity is nonpositive, saturated subtraction followed by max 1 gives one.",
+      "clause": "clipped-multiplicity",
+      "conclusion": "The corresponding linear edge factor is raised to the clipped multiplicity in the collapse polynomial.",
+      "definitions": "The filter counts each cross edge once in either stored orientation.",
+      "dependencies": "Mathlib for finite types, simple graph coloring, and integer multivariate polynomials.",
+      "hypotheses": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed.",
+      "nonvacuity": "Every pair has at least one edge after clipping.",
+      "quantifiers": "Each unordered pair of distinct color classes contributes.",
+      "scope_and_credit": "Equation (1.1) gives the multiplicity before clipping. Question 9.2 explicitly supplies the clipping.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exactly vanishing gap is allowed. At a uniquely colorable graph, Theorem 1.3 gives gap zero.",
+      "clause": "absolute-gap",
+      "conclusion": "The two values are cast to integers before subtraction and absolute value.",
+      "definitions": "The finite nonempty set of correction values comes from all optimal partitions. Each clipped multigraph has complete underlying graph, so AT is at least χ and natural subtraction is exact.",
+      "dependencies": "Mathlib for finite types, simple graph coloring, and integer multivariate polynomials.",
+      "hypotheses": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed.",
+      "nonvacuity": "At chromatic number two there is at least one optimal partition, and the finite maximum is attained.",
+      "quantifiers": "One function is fixed before quantifying over all graphs and all chromatic numbers.",
+      "scope_and_credit": "Sikora asks for the uniform bound in Question 9.2. The later pinned TrureTuring theorem disproves it at χ = 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f8649cbc154821b2c21e6a3df3e20072ef867b70da52ff565681fbc08afb4a9",
+  "repository": "lean4human/L4H-20261208-130804-06BF-SikoraAlonTarsiClippedCollapseGap",
+  "reviewer_operation": "site-review-6xcTfDmCgRwE6_mABjRhk4mvfZFHzihPfZ-fSSxRY2A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed English manuscript, Chinese publication and both Lean copies cover Question 9.2. Expanding the bound to all graphs includes a zero-error unique-coloring case by Theorem 1.3. Every clipped collapse contains Kχ, so the chromatic lower bound justifies natural subtraction, and the finite coloring set realizes the supremum as a maximum. The fixed HTML gives the same question in v1 and v2. Publication credits Witold Sikora for the question and bipartite threshold, and TrureTuring for the later independent formal refutation.",
+  "source_digest": "5772ae70d9180167cdb75d5be6d5bedc7880e898c7783ce77a464520ab4b948c",
+  "target_id": "proposition"
+}
