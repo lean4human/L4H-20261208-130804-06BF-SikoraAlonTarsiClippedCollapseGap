@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130804-06BF-SikoraAlonTarsiClippedCollapseGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\chi=\\chi(G)$ and let $f(G)$ be the least nonnegative integer $k$ such that $\\operatorname{AT}(G\\vee K_k)=\\chi+k$, where $G$ is joined with the $k$-vertex clique. For each proper colour partition $\\pi=(V_1,\\ldots,V_\\chi)$, let $M_\\pi$ have one vertex per class, with $\\max\\{1,e(V_i,V_j)-|V_i|-|V_j|+2\\}$ parallel edges between the vertices corresponding to $V_i$ and $V_j$ for each $i<j$. $e(V_i,V_j)$ counts the edges of $G$ between those classes. Does there exist a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that for every such graph $G$,\n\n$$\\left|f(G)-\\max_{\\pi}\\bigl(\\operatorname{AT}(M_\\pi)-\\chi\\bigr)\\right|\\le B(\\chi).$$",
+          "title": "Witold Sikora’s Question 9.2 on the clipped Alon–Tarsi collapse error",
+          "value": "The question tests whether the clipped collapse to one multigraph per optimal colour partition estimates the Alon–Tarsi join threshold to within an error controlled by the number of colours. It asks whether this estimate remains uniformly accurate when the colour classes can grow arbitrarily large."
+        },
+        "zh": {
+          "statement": "令 $\\chi=\\chi(G)$，并令 $f(G)$ 为使 $\\operatorname{AT}(G\\vee K_k)=\\chi+k$ 成立的最小非负整数 $k$，其中 $G$ 与含 $k$ 个顶点的完全图作联接。对每个使用最少色数的合法着色划分 $\\pi=(V_1,\\ldots,V_\\chi)$，定义多重图 $M_\\pi$，其顶点对应各色类。对每个 $i<j$，与 $V_i$、$V_j$ 对应的顶点之间有 $\\max\\{1,e(V_i,V_j)-|V_i|-|V_j|+2\\}$ 条平行边。$e(V_i,V_j)$ 是 $G$ 中连接这两个色类的边数。是否存在函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使每个这样的图 $G$ 都满足\n\n$$\\left|f(G)-\\max_{\\pi}\\bigl(\\operatorname{AT}(M_\\pi)-\\chi\\bigr)\\right|\\le B(\\chi).$$",
+          "title": "Witold Sikora 关于截断缩并的 Alon–Tarsi 误差问题 9.2",
+          "value": "该问题检验将每个最少色数划分截断缩并为一个多重图后，能否用色数控制由此估算的 Alon–Tarsi 联接阈值误差。它问的是在色类规模可任意增长时，这一误差能否仍由色数统一控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Witold Sikora"
+        ],
+        "locator": "arXiv:2611.37757v1, §9, Question 9.2, pp. 20–21, using equation (1.1) on p. 2 with multiplicities clipped below at 1.",
+        "path": "README.md",
+        "prior_credit": "Witold Sikora posed Question 9.2 and determined the bipartite join threshold in Theorem 1.4. TrureTuring formalized the unbounded chromatic-number-two counterexample family in SikoraAlonTarsiGapRefutation.result at commit 6a8f937d37846efcc7c664305f7b5038f5239c57. The result uses the coefficient-degree obstruction on a balanced complete bipartite core with isolated vertices added to the original graph.",
+        "revision": "4fae5a81be2497961437caa5b793aac5a9e9860e",
+        "sha256": "5772ae70d9180167cdb75d5be6d5bedc7880e898c7783ce77a464520ab4b948c"
+      },
+      "state": "preparing",
+      "target_digest": "dc15cebcc97b12852aa5eb66d25ba53bd3fdfef0562efa9d3243ad6941d1ebff"
+    }
+  }
 }
