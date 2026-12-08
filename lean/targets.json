@@ -24,6 +24,30 @@
           "value": "该问题检验将每个最少色数划分截断缩并为一个多重图后，能否用色数控制由此估算的 Alon–Tarsi 联接阈值误差。它问的是在色类规模可任意增长时，这一误差能否仍由色数统一控制。"
         }
       },
+      "review": {
+        "boundary_cases": "The original graph is nonempty, k includes zero and cross multiplicities may be clipped to one. The unique-partition case gives equality by Theorem 1.3.",
+        "correspondence": {
+          "conclusion": "There exists a bound function on natural chromatic numbers for the absolute gap, uniformly in graph order and optimal partitions.",
+          "correspondence": "The join polynomial counts original, cross and clique edges once. The collapse polynomial ranges over unordered pairs of classes with clipped multiplicities. The quantifiers, two least values, correction maximum and absolute value match the question.",
+          "definitions": "The Alon–Tarsi number is the least d admitting a nonzero integer coefficient with all exponents < d. The inner IsLeast gives the Alon–Tarsi number of the join, and the outer IsLeast gives the least successful k. The finite nonempty set of correction values comes from all optimal partitions. Each clipped multigraph has complete underlying graph, so AT is at least χ and natural subtraction is exact.",
+          "hypotheses": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed. Every partition into exactly χ nonempty independent classes is represented by one or more surjective proper colorings with labels Fin χ.",
+          "reviewer": "site-review-6xcTfDmCgRwE6_mABjRhk4mvfZFHzihPfZ-fSSxRY2A",
+          "scope": "Question 9.2 in full. The author motivates it with graphs admitting multiple optimal partitions. Theorem 1.3 gives zero error for uniquely colorable graphs. Questions 9.1 and 9.3–9.5 have separate mathematical conclusions.",
+          "source_statement": "arXiv:2611.37757v1, §9, Question 9.2, pp. 20–21, with Eq. (1.1) on p. 2. https://arxiv.org/html/2611.37757v1#S9.Thmtheorem2"
+        },
+        "dependencies": "Section 1 supplies the graph polynomial, threshold, unclipped multiplicity and exact unique-coloring case. Question 9.2 supplies clipping and the gap. The formal target uses Mathlib.",
+        "domains": "Every nonempty finite simple graph, with χ its chromatic number. Disconnected graphs and isolated vertices are allowed.",
+        "evidence": {
+          "audit_sha256": "29492dbff31239360954eb9d8c2c670e1bb3793a659cc797e6ca15fa2c1b725f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f8649cbc154821b2c21e6a3df3e20072ef867b70da52ff565681fbc08afb4a9"
+        },
+        "nonvacuity": "There is an optimal coloring for each finite graph, and the finite set of correction values is nonempty. Theorem 1.1 ensures f exists. Clipped collapse edge factors are nonzero over the integers.",
+        "preparer": "site-publication-4fae5a81be2497961437caa5b793aac5a9e9860e",
+        "reviewer": "site-review-6xcTfDmCgRwE6_mABjRhk4mvfZFHzihPfZ-fSSxRY2A",
+        "source_sha256": "5772ae70d9180167cdb75d5be6d5bedc7880e898c7783ce77a464520ab4b948c",
+        "target_digest": "dc15cebcc97b12852aa5eb66d25ba53bd3fdfef0562efa9d3243ad6941d1ebff"
+      },
       "source": {
         "authors": [
           "Witold Sikora"
@@ -34,7 +58,7 @@
         "revision": "4fae5a81be2497961437caa5b793aac5a9e9860e",
         "sha256": "5772ae70d9180167cdb75d5be6d5bedc7880e898c7783ce77a464520ab4b948c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dc15cebcc97b12852aa5eb66d25ba53bd3fdfef0562efa9d3243ad6941d1ebff"
     }
   }
